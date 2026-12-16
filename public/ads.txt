@@ -1,0 +1,14 @@
+# ==============================================================================
+# Google AdSense ads.txt Placeholder for Spendometer
+#
+# WHEN TO FILL THIS FILE:
+# After you submit your site to Google AdSense (or during AdSense site review),
+# Google gives you a Publisher ID (for example: pub-1234567890123456).
+#
+# HOW TO ENABLE:
+# 1. Replace `pub-0000000000000000` below with your real AdSense Publisher ID.
+# 2. Remove the leading `# ` on that line so it becomes an active record.
+# 3. Redeploy so https://yourdomain.com/ads.txt serves the active line.
+# ==============================================================================
+
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
