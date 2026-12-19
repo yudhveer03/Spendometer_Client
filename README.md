@@ -43,18 +43,16 @@ npm run audit:deps  # Check dependency vulnerabilities (run regularly before rel
 
 Copy `.env.example` to `.env.local` (never commit `.env.local`).
 
-| Variable                               | Required?            | Purpose                                                                      |
-| -------------------------------------- | -------------------- | ---------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                 | **Yes (prod build)** | Canonical base URL without trailing slash (e.g. `https://spendometer.in`)    |
-| `AUTHOR_NAME`                          | **Yes (prod build)** | Author name displayed on `/about` (production build fails if missing)        |
-| `AUTHOR_BIO`                           | **Yes (prod build)** | 1–2 sentence author background shown on `/about` (prod build fails if unset) |
-| `CONTACT_PUBLIC_EMAIL`                 | **Yes (prod build)** | Public contact email on `/about` and `/contact` (prod build fails if unset)  |
-| `NEXT_PUBLIC_API_BASE_URL`             | **Yes (forms)**      | Origin of `Spendometer_Server` (e.g. `https://api.spendometer.in`)           |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`       | **Yes (prod forms)** | Cloudflare Turnstile public site key (optional in local dev)                 |
-| `NEXT_OUTPUT_EXPORT`                   | Optional             | Set `true` to enable `output: "export"` + `unoptimized` images (`out/`)      |
-| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Optional             | Google Search Console HTML verification meta tag token                       |
-| `NEXT_PUBLIC_ADSENSE_CLIENT_ID`        | Optional             | Google AdSense Publisher Client ID (`ca-pub-xxxxxxxxxxxxxxxx`)               |
-| `NEXT_PUBLIC_AFFILIATE_*_URL`          | Optional             | Real partner URLs; `<AffiliateBox />` renders nothing until configured       |
+| Variable                               | Required?            | Purpose                                                                     |
+| -------------------------------------- | -------------------- | --------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                 | **Yes (prod build)** | Canonical base URL without trailing slash (e.g. `https://spendometer.in`)   |
+| `CONTACT_PUBLIC_EMAIL`                 | **Yes (prod build)** | Public contact email on `/about` and `/contact` (prod build fails if unset) |
+| `NEXT_PUBLIC_API_BASE_URL`             | **Yes (forms)**      | Origin of `Spendometer_Server` (e.g. `https://api.spendometer.in`)          |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`       | **Yes (prod forms)** | Cloudflare Turnstile public site key (optional in local dev)                |
+| `NEXT_OUTPUT_EXPORT`                   | Optional             | Set `true` to enable `output: "export"` + `unoptimized` images (`out/`)     |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Optional             | Google Search Console HTML verification meta tag token                      |
+| `NEXT_PUBLIC_ADSENSE_CLIENT_ID`        | Optional             | Google AdSense Publisher Client ID (`ca-pub-xxxxxxxxxxxxxxxx`)              |
+| `NEXT_PUBLIC_AFFILIATE_*_URL`          | Optional             | Real partner URLs; `<AffiliateBox />` renders nothing until configured      |
 
 ---
 
@@ -69,7 +67,7 @@ Copy `.env.example` to `.env.local` (never commit `.env.local`).
    - `NEXT_PUBLIC_SITE_URL` (e.g. `https://spendometer.in`)
    - `NEXT_PUBLIC_API_BASE_URL` (e.g. `https://api.spendometer.in`)
    - `NEXT_PUBLIC_TURNSTILE_SITE_KEY`
-   - `AUTHOR_NAME`, `AUTHOR_BIO`, `CONTACT_PUBLIC_EMAIL`
+   - `CONTACT_PUBLIC_EMAIL`
 5. Update `public/_headers` so `connect-src` matches your real `Spendometer_Server` origin (`https://api.spendometer.in`) before deploying.
 
 _(Alternatively, on **Vercel**, leave `NEXT_OUTPUT_EXPORT` unset/`false`, set the same env vars before building, and Vercel serves `next.config.ts` headers automatically.)_
@@ -79,7 +77,7 @@ _(Alternatively, on **Vercel**, leave `NEXT_OUTPUT_EXPORT` unset/`false`, set th
 ## How to Add a Calculator or Blog Post
 
 - **New Calculator:** Add pure math in `src/lib/calculators/<name>.ts` + tests in `tests/calculators/`, create a widget in `src/components/calculators/widgets/`, register it in `src/lib/calculators/registry.ts`, and wire it in `src/components/calculators/CalculatorRenderer.tsx`.
-- **New Blog Post:** Add `content/blog/<slug>.mdx` with valid YAML frontmatter (`title`, `description`, `publishedAt`, `category`, `tags`, `author`, `relatedCalculators`), link calculators via `<CalculatorCta slug="..." />`, and run `npm test`.
+- **New Blog Post:** Add `content/blog/<slug>.mdx` with valid YAML frontmatter (`title`, `description`, `publishedAt`, `category`, `tags`, `author: "Spendometer"`, `relatedCalculators`), link calculators via `<CalculatorCta slug="..." />`, and run `npm test`.
 
 ---
 

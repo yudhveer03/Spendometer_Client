@@ -32,7 +32,7 @@ export default function ContactPage() {
         </h1>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
           Have a suggestion for an Indian finance or automobile calculator, spotted a formula issue,
-          or want to raise a privacy request? Send us a message below.
+          or want to raise a privacy request? Send a message below.
         </p>
       </header>
 
@@ -60,8 +60,8 @@ export default function ContactPage() {
               </p>
             ) : (
               <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                Use the contact form on this page to send feedback, calculator suggestions, or data
-                removal requests directly to our team.
+                Use the contact form on this page to send feedback, calculator suggestions, or
+                data-removal requests.
               </p>
             )}
           </section>
@@ -74,8 +74,9 @@ export default function ContactPage() {
               Privacy &amp; Data Handling
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              Spendometer calculators run in your browser and never transmit financial numbers.
-              Contact messages are stored solely so we can respond. Read our{" "}
+              Spendometer calculators run in your browser and never transmit financial figures.
+              Contact messages are kept solely to respond to your inquiry, protected against spam,
+              and automatically deleted after 1 year. Read the{" "}
               <Link
                 href="/privacy-policy"
                 className="font-semibold text-emerald-700 underline dark:text-emerald-400"

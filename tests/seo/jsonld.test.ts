@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { publicEnv } from "@/lib/config/env";
 import {
   buildArticleJsonLd,
   buildBreadcrumbJsonLd,
@@ -38,7 +39,7 @@ describe("JSON-LD safety and builders", () => {
     expect(schema.mainEntity[0]["@type"]).toBe("Question");
   });
 
-  it("builds valid Article schema", () => {
+  it("builds valid Article schema with Spendometer Organization author and publisher", () => {
     const schema = buildArticleJsonLd({
       title: "SIP vs FD",
       description: "Comparison for Indian investors",
@@ -47,5 +48,15 @@ describe("JSON-LD safety and builders", () => {
     });
     expect(schema["@type"]).toBe("Article");
     expect(schema.headline).toBe("SIP vs FD");
+    expect(schema.author).toEqual({
+      "@type": "Organization",
+      name: "Spendometer",
+      url: publicEnv.siteUrl,
+    });
+    expect(schema.publisher).toEqual({
+      "@type": "Organization",
+      name: "Spendometer",
+      url: publicEnv.siteUrl,
+    });
   });
 });

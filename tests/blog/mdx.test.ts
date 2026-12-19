@@ -10,6 +10,7 @@ describe("MDX blog loader and content validation", () => {
     for (const post of posts) {
       expect(post.wordCount).toBeGreaterThanOrEqual(800);
       expect(post.readingTimeMinutes).toBeGreaterThanOrEqual(4);
+      expect(post.author).toBe("Spendometer");
       expect(post.relatedCalculators.length).toBeGreaterThan(0);
 
       for (const calcSlug of post.relatedCalculators) {

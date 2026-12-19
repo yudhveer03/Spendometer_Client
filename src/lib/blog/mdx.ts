@@ -16,7 +16,7 @@ const FrontmatterSchema = z.object({
     .optional(),
   category: z.enum(["Loans & EMI", "Savings & Investments", "Automobile & Fuel"]),
   tags: z.array(z.string().min(2)).min(1).max(8),
-  author: z.string().min(2).default("Spendometer Editorial Team"),
+  author: z.string().min(2).default("Spendometer"),
   relatedCalculators: z.array(z.string().min(2)).min(1),
   featured: z.boolean().optional().default(false),
 });

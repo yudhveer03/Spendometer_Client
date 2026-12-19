@@ -62,7 +62,7 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 border-t border-slate-100 pt-6 sm:grid-cols-3 dark:border-slate-800">
+        <div className="mt-8 grid grid-cols-1 gap-4 border-t border-slate-100 pt-6 sm:grid-cols-2 dark:border-slate-800">
           <div className="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-400">
             <IndianRupee
               className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
@@ -70,7 +70,6 @@ export default function Home() {
             />
             <div>
               <p className="font-semibold text-slate-900 dark:text-white">Indian ₹ Formatting</p>
-              <p>Clear Lakh and Crore grouping aligned with Indian banking standards.</p>
             </div>
           </div>
           <div className="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-400">
@@ -83,16 +82,6 @@ export default function Home() {
                 100% Client-Side Privacy
               </p>
               <p>Your salary, loan, or fuel figures never leave your browser.</p>
-            </div>
-          </div>
-          <div className="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-400">
-            <Calculator
-              className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
-              aria-hidden="true"
-            />
-            <div>
-              <p className="font-semibold text-slate-900 dark:text-white">Transparent Math</p>
-              <p>Every tool explains its formula, assumptions, and worked example.</p>
             </div>
           </div>
         </div>

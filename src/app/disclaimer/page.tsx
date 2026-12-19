@@ -31,6 +31,9 @@ export default function DisclaimerPage() {
         <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
           Financial &amp; Automobile Disclaimer
         </h1>
+        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+          Last updated: December 19, 2026
+        </p>
       </header>
 
       <div className="space-y-8 text-base leading-relaxed text-slate-700 dark:text-slate-300">
@@ -85,9 +88,10 @@ export default function DisclaimerPage() {
             Advertising &amp; Affiliate Disclosure
           </h2>
           <p>
-            Spendometer displays clearly marked partner boxes and advertising slots. If you click an
-            affiliate link and apply for or purchase a third-party product, Spendometer may receive
-            a referral commission at no additional cost to you. Questions? Reach us via our{" "}
+            Spendometer is free to use and may display clearly labeled advertising (including Google
+            AdSense) and partner affiliate links. Clicking a partner link and applying for or buying
+            a financial or automotive product may earn Spendometer a commission at no extra cost to
+            you, without influencing our calculator math or content. Questions can be sent via our{" "}
             <Link
               href="/contact"
               className="font-semibold text-emerald-700 underline dark:text-emerald-400"

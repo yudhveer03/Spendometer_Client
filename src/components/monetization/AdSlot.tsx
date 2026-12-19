@@ -37,7 +37,7 @@ declare global {
 /**
  * Layout-shift-safe Google AdSense slot.
  * Reserves fixed vertical space before ad scripts load so Core Web Vitals (CLS) remain stable.
- * Shows a clean placeholder when NEXT_PUBLIC_ADSENSE_CLIENT_ID is unset.
+ * Returns null when NEXT_PUBLIC_ADSENSE_CLIENT_ID is unset.
  */
 export function AdSlot({
   slotId,
@@ -60,6 +60,10 @@ export function AdSlot({
     }
   }, [adsenseClientId]);
 
+  if (!adsenseClientId) {
+    return null;
+  }
+
   return (
     <aside
       aria-label={label}
@@ -69,24 +73,13 @@ export function AdSlot({
         {label}
       </p>
       <div className={`flex w-full items-center justify-center ${minHeightClass}`}>
-        {adsenseClientId ? (
-          <ins
-            className="adsbygoogle block w-full"
-            data-ad-client={adsenseClientId}
-            data-ad-slot={slotId}
-            data-ad-format={adFormat}
-            data-full-width-responsive="true"
-          />
-        ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center rounded-lg border border-dashed border-slate-300 px-4 py-4 text-center dark:border-slate-700">
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              Ad Space Reserved ({format})
-            </span>
-            <span className="mt-0.5 text-[11px] text-slate-400 dark:text-slate-500">
-              Slot: {slotId} · Ready for Google AdSense
-            </span>
-          </div>
-        )}
+        <ins
+          className="adsbygoogle block w-full"
+          data-ad-client={adsenseClientId}
+          data-ad-slot={slotId}
+          data-ad-format={adFormat}
+          data-full-width-responsive="true"
+        />
       </div>
     </aside>
   );

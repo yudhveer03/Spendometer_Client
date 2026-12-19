@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
-import { ArrowRight, Calculator, Calendar, Clock, User } from "lucide-react";
+import { ArrowRight, Calculator, Calendar, Clock } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { mdxComponents } from "@/components/blog/MdxComponents";
@@ -43,6 +43,7 @@ export async function generateMetadata({ params }: BlogPostRouteProps): Promise<
     type: "article",
     publishedTime: post.publishedAt,
     modifiedTime: post.updatedAt || post.publishedAt,
+    author: post.author,
   });
 }
 
@@ -77,7 +78,6 @@ export default async function BlogPostPage({ params }: BlogPostRouteProps) {
           path: `/blog/${post.slug}`,
           datePublished: post.publishedAt,
           dateModified: post.updatedAt || post.publishedAt,
-          authorName: post.author,
         })}
       />
 
@@ -103,10 +103,7 @@ export default async function BlogPostPage({ params }: BlogPostRouteProps) {
         </p>
 
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
-          <span className="inline-flex items-center gap-1.5">
-            <User className="h-3.5 w-3.5" aria-hidden="true" />
-            {post.author}
-          </span>
+          <span className="font-medium text-slate-700 dark:text-slate-300">By {post.author}</span>
           <span className="inline-flex items-center gap-1.5">
             <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
             Published <time dateTime={post.publishedAt}>{formatPublishDate(post.publishedAt)}</time>

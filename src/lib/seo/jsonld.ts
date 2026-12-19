@@ -78,7 +78,6 @@ export interface ArticleJsonLdInput {
   path: string;
   datePublished: string;
   dateModified?: string;
-  authorName?: string;
   imagePath?: string;
 }
 
@@ -98,7 +97,8 @@ export function buildArticleJsonLd(input: ArticleJsonLdInput) {
     dateModified: input.dateModified || input.datePublished,
     author: {
       "@type": "Organization",
-      name: input.authorName || "Spendometer Editorial Team",
+      name: "Spendometer",
+      url: publicEnv.siteUrl,
     },
     publisher: {
       "@type": "Organization",

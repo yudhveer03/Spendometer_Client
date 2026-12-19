@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { getRequiredContactIdentity, isValidEmailFormat } from "@/lib/config/site-env";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
@@ -12,6 +13,8 @@ export const metadata = buildPageMetadata({
 });
 
 export default function PrivacyPolicyPage() {
+  const { contactPublicEmail } = getRequiredContactIdentity();
+  const hasDirectEmail = isValidEmailFormat(contactPublicEmail);
   const breadcrumbs = [
     { name: "Home", path: "/" },
     { name: "Privacy Policy", path: "/privacy-policy" },
@@ -27,7 +30,7 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
         <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-          Last updated: December 12, 2026
+          Last updated: December 19, 2026
         </p>
       </header>
 
@@ -49,42 +52,50 @@ export default function PrivacyPolicyPage() {
             2. Contact Form &amp; Newsletter Data Handling
           </h2>
           <p>
-            We do not offer user accounts or logins. Personal information is collected only if you
-            voluntarily submit a message through our Contact page or opt in to our optional email
-            newsletter:
+            Spendometer does not offer user accounts or logins. Personal details are collected only
+            when you voluntarily send a message on the Contact page or subscribe to our optional
+            email newsletter:
           </p>
           <ul className="list-disc space-y-2 pl-6">
             <li>
-              <strong>Contact Submissions:</strong> Submitting the contact form stores your name,
-              email address, subject, message text, submission timestamp, and an{" "}
-              <strong>HMAC-hashed IP address</strong> (when IP hashing is enabled on our API
-              backend) in our MongoDB Atlas database solely for reviewing your inquiry and
-              preventing spam or abuse.
+              <strong>Contact Inquiries:</strong> When you submit the contact form, we store your
+              name, email address, subject, message, submission time, and a protected spam-check
+              identifier solely to respond to your inquiry and prevent automated abuse.
             </li>
             <li>
-              <strong>Retention &amp; Deletion:</strong> Contact submission records (including any
-              hashed IP metadata) automatically expire and are deleted after{" "}
-              <strong>365 days</strong> via a database TTL index. You may also request earlier
-              deletion at any time via our{" "}
+              <strong>Retention &amp; Early Deletion:</strong> Contact records are automatically
+              deleted after <strong>1 year (365 days)</strong>. You can request earlier deletion at
+              any time via the{" "}
               <Link
                 href="/contact"
                 className="font-semibold text-emerald-700 underline dark:text-emerald-400"
               >
                 Contact page
-              </Link>{" "}
-              or direct contact email.
+              </Link>
+              {hasDirectEmail ? (
+                <>
+                  {" "}
+                  or by writing to{" "}
+                  <a
+                    href={`mailto:${contactPublicEmail}`}
+                    className="font-semibold text-emerald-700 underline dark:text-emerald-400"
+                  >
+                    {contactPublicEmail}
+                  </a>
+                </>
+              ) : null}
+              .
             </li>
             <li>
-              <strong>Newsletter Signups (Double Opt-In):</strong> Submitting your email creates a
-              pending confirmation record and sends a signed 48-hour confirmation link. Your address
-              is marked as subscribed only after you confirm on the confirmation page. Each update
-              email includes a signed unsubscribe link, and unsubscribing takes effect immediately.
+              <strong>Newsletter Signups (Double Opt-In):</strong> Entering your email sends a
+              confirmation email with a 48-hour link. Your address is only subscribed once you
+              confirm on the confirmation page. Every newsletter email contains an instant
+              unsubscribe link.
             </li>
             <li>
-              <strong>Anti-Spam &amp; Security Metadata:</strong> API endpoints process transient IP
-              and email rate-limiting counters (via Upstash Redis in production) and Cloudflare
-              Turnstile verification tokens to prevent automated abuse. We never sell, rent, or
-              trade contact or subscriber email lists to third parties.
+              <strong>Spam Prevention &amp; Email Privacy:</strong> Forms apply basic rate limits
+              and automated bot checks to block spam. Your email address is never sold, rented, or
+              shared with third parties.
             </li>
           </ul>
         </section>
@@ -149,13 +160,27 @@ export default function PrivacyPolicyPage() {
           </h2>
           <p>
             You may request deletion of any contact inquiry or newsletter record you previously
-            submitted at any time by reaching out via our{" "}
+            submitted at any time via our{" "}
             <Link
               href="/contact"
               className="font-semibold text-emerald-700 underline dark:text-emerald-400"
             >
               Contact page
             </Link>
+            {hasDirectEmail ? (
+              <>
+                {" "}
+                or directly by emailing{" "}
+                <a
+                  href={`mailto:${contactPublicEmail}`}
+                  className="font-semibold text-emerald-700 underline dark:text-emerald-400"
+                >
+                  {contactPublicEmail}
+                </a>
+              </>
+            ) : (
+              " (or the direct contact email configured for production)"
+            )}
             .
           </p>
         </section>

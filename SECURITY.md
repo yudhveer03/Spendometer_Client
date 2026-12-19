@@ -4,7 +4,7 @@
 
 - **Zero Server-Side Financial Data:** All 10 calculators execute locally in the browser; no salary, loan, or fuel inputs are transmitted to any server.
 - **No Admin Panel, Accounts, or Uploads:** Eliminates authentication, session-cookie hijacking, and file-upload attack surfaces.
-- **Production Identity Guard (`src/lib/config/site-env.ts`):** `next build` fails intentionally if `NEXT_PUBLIC_SITE_URL`, `AUTHOR_NAME`, `AUTHOR_BIO`, or `CONTACT_PUBLIC_EMAIL` is unset in production.
+- **Production Contact Guard (`src/lib/config/site-env.ts`):** `next build` fails intentionally if `NEXT_PUBLIC_SITE_URL` or `CONTACT_PUBLIC_EMAIL` is unset in production.
 - **XSS & Script-Injection Prevention:**
   - `<JsonLd />` escapes `<`, `>`, `&`, `\u2028`, and `\u2029` via `safeJsonLdStringify`.
   - `next-mdx-remote/rsc` compiles repo-local MDX files with `blockJS: true` and `blockDangerousJS: true`; outbound links restrict protocols to `http:` / `https:`.
@@ -22,7 +22,7 @@
 
 ## 3. Pre-Launch Security Checklist
 
-- [ ] Set `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_API_BASE_URL`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `AUTHOR_NAME`, `AUTHOR_BIO`, and `CONTACT_PUBLIC_EMAIL` in Cloudflare Pages / Vercel **before** running the build.
+- [ ] Set `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_API_BASE_URL`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, and `CONTACT_PUBLIC_EMAIL` in Cloudflare Pages / Vercel **before** running the build.
 - [ ] Verify `public/_headers` `connect-src` lists your exact production `Spendometer_Server` origin (remove any localhost origins).
 - [ ] Verify `Spendometer_Server` `ALLOWED_ORIGIN` matches your exact production frontend `https://` origin.
 - [ ] Run `npm run format:check`, `npm test`, `npm run typecheck`, `npm run lint`, `npm run audit:deps`, and `npm run build` (plus `NEXT_OUTPUT_EXPORT=true npm run build` if using Cloudflare Pages).

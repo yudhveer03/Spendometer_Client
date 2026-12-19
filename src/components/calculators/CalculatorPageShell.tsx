@@ -3,6 +3,7 @@ import {
   ArrowRight,
   BookOpen,
   Calculator,
+  ChevronDown,
   HelpCircle,
   Lightbulb,
   FunctionSquare,
@@ -81,31 +82,8 @@ export function CalculatorPageShell({ calculator }: CalculatorPageShellProps) {
         badge={calculator.affiliate.badge}
       />
 
-      <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
-            <FunctionSquare className="h-5 w-5" aria-hidden="true" />
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">How It Works</h2>
-          </div>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            {calculator.formula.explanation}
-          </p>
-          <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-sm font-semibold text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-emerald-300">
-            {calculator.formula.expression}
-          </div>
-          <ul className="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300">
-            {calculator.formula.variables.map((variable) => (
-              <li key={variable.symbol} className="flex gap-2">
-                <span className="font-mono font-bold text-slate-900 dark:text-white">
-                  {variable.symbol}:
-                </span>
-                <span>{variable.meaning}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="mt-10 space-y-6">
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400">
             <Lightbulb className="h-5 w-5" aria-hidden="true" />
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">Worked Example</h2>
@@ -127,6 +105,41 @@ export function CalculatorPageShell({ calculator }: CalculatorPageShellProps) {
             {calculator.workedExample.conclusion}
           </p>
         </section>
+
+        <details className="group rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-sm font-semibold text-slate-900 select-none hover:text-emerald-700 sm:px-6 dark:text-white dark:hover:text-emerald-400 [&::-webkit-details-marker]:hidden">
+            <span className="flex items-center gap-2">
+              <FunctionSquare
+                className="h-4 w-4 text-emerald-700 dark:text-emerald-400"
+                aria-hidden="true"
+              />
+              <span>View calculation formula &amp; details</span>
+            </span>
+            <ChevronDown
+              className="h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180 dark:text-slate-400"
+              aria-hidden="true"
+            />
+          </summary>
+          <div className="border-t border-slate-200 px-5 pt-4 pb-6 sm:px-6 dark:border-slate-800">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">How It Works</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              {calculator.formula.explanation}
+            </p>
+            <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-sm font-semibold text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-emerald-300">
+              {calculator.formula.expression}
+            </div>
+            <ul className="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              {calculator.formula.variables.map((variable) => (
+                <li key={variable.symbol} className="flex gap-2">
+                  <span className="font-mono font-bold text-slate-900 dark:text-white">
+                    {variable.symbol}:
+                  </span>
+                  <span>{variable.meaning}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
       </div>
 
       <AdSlot slotId={`${calculator.slug}-mid`} format="in-article" />

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Calculator, ShieldCheck, BookOpen } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getRequiredAboutIdentity, isValidEmailFormat } from "@/lib/config/site-env";
+import { getRequiredContactIdentity, isValidEmailFormat } from "@/lib/config/site-env";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
@@ -14,7 +14,7 @@ export const metadata = buildPageMetadata({
 });
 
 export default function AboutPage() {
-  const identity = getRequiredAboutIdentity();
+  const { contactPublicEmail } = getRequiredContactIdentity();
   const breadcrumbs = [
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
@@ -38,7 +38,7 @@ export default function AboutPage() {
       <div className="space-y-8 text-base leading-relaxed text-slate-700 dark:text-slate-300">
         <section className="space-y-3">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            Why We Built Spendometer
+            Why Spendometer Exists
           </h2>
           <p>
             Most Indian loan and vehicle calculators hide behind aggressive lead-generation popups,
@@ -68,8 +68,8 @@ export default function AboutPage() {
             />
             <h3 className="mt-3 font-bold text-slate-900 dark:text-white">Minimal Footprint</h3>
             <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
-              No user accounts, no admin panel, and strict input validation across our entire
-              toolset for fast, safe everyday use.
+              No user accounts, no logins, and no unnecessary tracking—just fast, focused
+              calculators ready whenever you need them.
             </p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
@@ -87,46 +87,34 @@ export default function AboutPage() {
 
         <section className="space-y-3">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            How Spendometer Is Supported
+            Methodology &amp; Corrections
           </h2>
           <p>
-            Spendometer is free to use. To cover hosting and ongoing content maintenance, pages may
-            display Google AdSense placements and clearly labeled partner affiliate links when
-            enabled. Partner relationships never influence our mathematical formulas or comparison
-            results.
+            Every calculator on Spendometer uses standard financial and automotive arithmetic:
+            reducing-balance monthly EMI schedules for car, bike, and general loans;
+            beginning-of-month compounding for mutual fund SIPs with optional annual step-up;
+            quarterly compounding by default for Indian bank Fixed Deposits and monthly-installment
+            Recurring Deposits; standard simple and periodic compound interest; and transparent
+            per-kilometre running, fuel, and break-even ownership calculations for vehicles. Guides
+            and worked examples cite official sources or clearly labeled illustrative assumptions
+            rather than live bank quotes. Corrections or bug reports can be sent to{" "}
+            {isValidEmailFormat(contactPublicEmail) ? (
+              <a
+                href={`mailto:${contactPublicEmail}`}
+                className="font-semibold text-emerald-700 underline dark:text-emerald-400"
+              >
+                {contactPublicEmail}
+              </a>
+            ) : (
+              <Link
+                href="/contact"
+                className="font-semibold text-emerald-700 underline dark:text-emerald-400"
+              >
+                the contact page
+              </Link>
+            )}
+            .
           </p>
-        </section>
-
-        <section className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 dark:border-slate-800 dark:bg-slate-900/60">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">About the Author</h2>
-            {identity.usingDevPlaceholders ? (
-              <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-                Dev Placeholder
-              </span>
-            ) : null}
-          </div>
-          <div className="mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-300">
-            <p>
-              <strong>Name:</strong> {identity.authorName}
-            </p>
-            <p>
-              <strong>Background:</strong> {identity.authorBio}
-            </p>
-            <p>
-              <strong>Contact:</strong>{" "}
-              {isValidEmailFormat(identity.contactPublicEmail) ? (
-                <a
-                  href={`mailto:${identity.contactPublicEmail}`}
-                  className="font-semibold text-emerald-700 underline dark:text-emerald-400"
-                >
-                  {identity.contactPublicEmail}
-                </a>
-              ) : (
-                identity.contactPublicEmail
-              )}
-            </p>
-          </div>
         </section>
 
         <div className="flex flex-wrap gap-3 pt-2">
@@ -140,7 +128,7 @@ export default function AboutPage() {
             href="/contact"
             className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
           >
-            Contact Us
+            Contact Spendometer
           </Link>
         </div>
       </div>

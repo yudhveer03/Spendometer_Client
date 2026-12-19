@@ -10,6 +10,7 @@ interface BuildPageMetadataInput {
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
+  author?: string;
   noIndex?: boolean;
 }
 
@@ -22,6 +23,7 @@ export function buildPageMetadata({
   type = "website",
   publishedTime,
   modifiedTime,
+  author,
   noIndex = false,
 }: BuildPageMetadataInput): Metadata {
   const normalizedPath = path === "/" ? "/" : path.startsWith("/") ? path : `/${path}`;
@@ -31,6 +33,11 @@ export function buildPageMetadata({
     title: absoluteTitle ? { absolute: title } : title,
     description,
     keywords,
+    ...(author
+      ? {
+          authors: [{ name: author, url: publicEnv.siteUrl }],
+        }
+      : {}),
     alternates: {
       canonical: canonicalUrl,
     },
@@ -45,6 +52,7 @@ export function buildPageMetadata({
         ? {
             publishedTime,
             modifiedTime: modifiedTime || publishedTime,
+            ...(author ? { authors: [author] } : {}),
           }
         : {}),
     },
