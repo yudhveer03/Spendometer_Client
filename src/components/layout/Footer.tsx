@@ -1,5 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Gauge } from "lucide-react";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 
 const POPULAR_CALCULATORS = [
@@ -33,9 +33,15 @@ export function Footer() {
               href="/"
               className="inline-flex items-center gap-2 font-bold text-slate-900 dark:text-white"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
-                <Gauge className="h-4 w-4" aria-hidden="true" />
-              </span>
+              <Image
+                src="/logo.png"
+                alt=""
+                width={32}
+                height={32}
+                unoptimized
+                className="h-8 w-8 rounded-lg"
+                aria-hidden="true"
+              />
               <span>Spendometer</span>
             </Link>
             <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
