@@ -94,13 +94,28 @@ export default function RootLayout({
         </main>
         <Footer />
         {process.env.NODE_ENV === "production" ? (
-          <Script
-            id="google-adsense"
-            async
-            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7477688364125100"
-            crossOrigin="anonymous"
-            strategy="afterInteractive"
-          />
+          <>
+            <Script
+              id="google-adsense"
+              async
+              src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7477688364125100"
+              crossOrigin="anonymous"
+              strategy="afterInteractive"
+            />
+            <Script
+              id="google-tag-manager"
+              async
+              src="https://www.googletagmanager.com/gtm.js?id=GTM-TG5383MH"
+              strategy="afterInteractive"
+            />
+            <Script id="google-tag-init" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+              `}
+            </Script>
+          </>
         ) : null}
       </body>
     </html>
